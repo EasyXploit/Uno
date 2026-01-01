@@ -1,0 +1,35 @@
+# Node.js dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE/editor configs
+.vscode/
+.idea/
+
+# Build artifacts
+dist/
+build/
+
+# Database dumps and temp files
+*.sqlite
+*.bak
+*.tmp
+
+# Coverage reports
+coverage/
+
+# System files from OneDrive and other syncing tools
+~$*

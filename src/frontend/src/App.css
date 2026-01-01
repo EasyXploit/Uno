@@ -1,0 +1,55 @@
+/* src/App.css */
+/* Global styles and main layout of the application */
+
+/* Variables for layout dimensions */
+:root {
+  --navbar-height: 90px; /* Total height of the navbar (use this value to calculate padding-top in .page) */
+  --navbar-gutter: 12px; /* Inner vertical space between the navbar border and the logo (increase for more separation) */
+  --navbar-vertical-padding: 16px; /* Vertical padding of the navbar (top and bottom) */
+}
+
+/* Main layout */
+#root {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* Body styles and background setup */
+body {
+  background-color: #0b0b0b;
+  background-image: none;
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Ensures html and body occupy the full viewport */
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Pseudo-element to hold background patterns or effects */
+#root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Space for the content of each page below the navbar */
+main.page {
+  padding-top: calc(var(--navbar-height) + var(--navbar-gutter));
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-bottom: 120px; /* Space for fixed footer */
+  box-sizing: border-box;
+  min-height: calc(100vh - var(--navbar-height));
+}

@@ -1,0 +1,133 @@
+/* src/pages/Register.css */
+/* Styles for the Register page */
+
+/* Pattern covering the entire viewport */
+.page.register-page {
+  position: relative;
+  z-index: 0;
+}
+
+.page.register-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.page.register-page::before {
+  content: "";
+  position: fixed;
+  top: var(--navbar-height);
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  pointer-events: none;
+  background-image: url('/dark_uno_logo.png');
+  background-repeat: round;
+  background-size: 120px 120px;
+  background-position: 0 16px;
+  background-attachment: scroll;
+  z-index: 0;
+}
+
+/* Page container */
+.register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+  min-height: calc(100vh - 64px);
+  box-sizing: border-box;
+  background: transparent;
+}
+
+/* Card */
+.register-card {
+  width: min(100%, 500px);
+  max-width: 500px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding: 1.75rem;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Title */
+.register-card h2 {
+  margin: 0 0 1rem 0;
+  text-align: left;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+}
+
+/* Form */
+.register-form {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.register-form label {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  color: #eaeaea;
+  font-weight: 600;
+}
+
+/* Inputs */
+.register-form input {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+}
+
+.register-form input::placeholder {
+  color: rgba(255,255,255,0.45);
+}
+
+/* Button */
+.register-form .btn.register {
+  background-color: #f0242d;
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background-color 0.2s ease, transform 0.08s ease;
+  box-shadow: 0 6px 16px rgba(240,36,45,0.14);
+}
+
+.register-form .btn.register:hover {
+  background-color: #d01820;
+}
+
+.register-form .btn.register:active {
+  transform: translateY(1px);
+}
+
+/* Switch link */
+.switch-auth {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: #bdbdbd;
+  text-align: center;
+}
+
+.switch-auth a {
+  color: #f0242d;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.switch-auth a:hover {
+  text-decoration: underline;
+}

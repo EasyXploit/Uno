@@ -1,0 +1,52 @@
+/* src/components/Navbar.css */
+/* Styles for the navigation bar (Navbar) */
+
+/* Navbar container: fixed top bar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--navbar-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  background-color: #111;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+/* Left section of the navbar: logo and related items */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Small logo image */
+.logo-small {
+  height: 48px;
+}
+
+/* Navbar title text */
+.navbar-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+/* Right section of the navbar: actions and controls */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Desktop-only action buttons */
+.desktop-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}

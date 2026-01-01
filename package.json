@@ -1,0 +1,21 @@
+{
+  "name": "uno-card-game",
+  "version": "1.0.0",
+  "description": "UNO Card Game",
+  "private": true,
+  "scripts": {
+    "deploy": "npm run install:all --silent",
+    "install:all": "echo Installing base dependencies ... && npm install --silent && echo Installing backend ... && npm install --prefix src/backend --silent && echo Preparing database ... && npm run db:init --prefix src/backend --silent && echo Installing frontend ... && npm install --prefix src/frontend --silent && echo Building frontend ... && npm run build --prefix src/frontend && echo Done! You can now start the server with: npm run start",
+    "start:backend": "cross-env NODE_ENV=production npm run start --silent --prefix src/backend",
+    "dev:backend": "cross-env NODE_ENV=development npm run dev --prefix src/backend",
+    "dev:frontend": "npm run dev --prefix src/frontend",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "start": "npm run start:backend --silent"
+  },
+  "dependencies": {
+    "cross-env": "^10.1.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

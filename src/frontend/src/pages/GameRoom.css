@@ -1,0 +1,576 @@
+/* src/pages/GameRoom.css */
+/* Styles for the Game Room page */
+
+/* Overall game room container */
+.game-room {
+    min-height: calc(100vh - var(--navbar-height, 64px));
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    box-sizing: border-box;
+}
+
+/* Header */
+.game-room .game-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    z-index: 200;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Waiting message container */
+.waiting-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+/* Pulsing dots container */
+.pulse-dots {
+  display: flex;
+  gap: 8px;
+}
+
+/* Individual dot styling */
+.pulse-dots span {
+  width: 12px;
+  height: 12px;
+  background: #ff4b4b;
+  border-radius: 50%;
+  animation: pulse 1s infinite;
+}
+
+/* Staggered animation delays for each dot */
+.pulse-dots span:nth-child(2) { animation-delay: 0.2s; }
+.pulse-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* Animation for pulsing dots */
+@keyframes pulse {
+  0%   { transform: scale(0.8); opacity: 0.6; }
+  50%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0.6; }
+}
+
+/* Main game area */
+.game-room .game-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+/* Board wrapper */
+.game-room .board-wrapper {
+  position: relative;
+  width: min(980px, 92%);
+  height: min(640px, 72vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* Center stack (draw + discard) */
+.game-room .board-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  z-index: 50;
+}
+
+/* Discard pile */
+.game-room .discard-pile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Draw pile */
+.game-room .draw-pile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 275px;
+}
+
+/* Discard card (face-up) */
+.game-room .discard-pile .card.face {
+  width: 115px;
+  height: 150px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 28px;
+  color: #fff;
+}
+
+/* Draw pile visual */
+.game-room .draw-pile .draw {
+  width: 64px;
+  height: 96px;
+  border-radius: 10px;
+  background: linear-gradient(180deg,#0b0b0b,#222);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+/* Opponent areas */
+.game-room .opponent {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  gap: 8px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #e7e7e7;
+  z-index: 40;
+}
+
+/* Opponent positions */
+.game-room .op-top-left {
+  left: calc(45% - 220px);
+  top: calc(50% - 325px);
+}
+.game-room .op-top-right {
+  right: calc(45% - 220px);
+  top: calc(50% - 325px);
+}
+.game-room .op-left {
+  left: calc(50% - 420px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.game-room .op-right {
+  right: calc(50% - 420px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Ensure card-back and counts look consistent */
+.game-room .op-back { display:flex; align-items:center; gap:8px; }
+
+/* Card base styling */
+.game-room .card {
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+/* Face-up card base styling */
+.card.face {
+  border: 2px solid transparent; 
+  transition: border 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover effect for face-up cards */
+.card.face:hover {
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+
+/* Face colors */
+.game-room .card.face.red { background: linear-gradient(120deg,#ff4b4b,#c71616); font-size: 28px; color: #fff; }
+.game-room .card.face.yellow { background: linear-gradient(120deg,#ffd24d,#e6a600); font-size: 28px; color: #111; }
+.game-room .card.face.green { background: linear-gradient(120deg,#4cd964,#117a23); font-size: 28px; color: #fff; }
+.game-room .card.face.blue { background: linear-gradient(120deg,#3ea9ff,#0a5fb8); font-size: 28px; color: #fff; }
+
+/* Card value styling */
+.game-room .card .value { font-weight:900; font-size: 75px;}
+
+/* Value icon inside card */
+.game-room .value-icon {
+  font-weight: 900;
+  font-size: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Face color: black (wild cards) */
+.game-room .card.face.black {
+  background: linear-gradient(120deg, #333, #000);
+  font-size: 28px;
+  color: #fff;
+}
+
+/* Card back */
+.game-room .card-back {
+  width: 56px;
+  height: 86px;
+  border-radius: 8px;
+  background: linear-gradient(180deg,#222,#111);
+  border: 2px solid rgba(255,255,255,0.04);
+  box-shadow: inset 0 2px 6px rgba(255,255,255,0.03);
+}
+
+/* Player area */
+.game-room .player-area {
+  position: fixed;
+  bottom: calc(var(--footer-height, 56px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 160;
+  pointer-events: none;
+}
+
+/* Player cards */
+.game-room .player-cards {
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+}
+
+/* First card has no left margin */
+.game-room .player-cards .card:first-child {
+  margin-left: 0;
+}
+
+/* Fixed draw pile */
+.fixed-draw {
+  position: fixed;
+  left: 12px;
+  bottom: calc(var(--footer-height,56px) + 12px);
+  z-index: 180;
+  pointer-events: auto;
+}
+
+/* Fixed UNO and Skip buttons container */
+.fixed-uno {
+  position: fixed;
+  right: 275px;
+  bottom: calc(var(--footer-height,56px) + 12px);
+  z-index: 180;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Skip turn button */
+.skip-btn {
+  padding: 8px 16px;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Disabled state for skip button */
+.skip-btn:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+/* Hover effect for skip button */
+.skip-btn:hover:not(:disabled) {
+  background-color: #d32f2f;
+}
+
+/* Player hand cards styling */
+.game-room .player-hand .card {
+  width: 115px;
+  height: 150px;
+  margin-left: -32px;
+  transition: transform 0.12s ease;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* UNO button */
+.game-room .btn.uno-btn {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(180deg,#ff4b4b 0%, #c71616 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+    color: #fff;
+    z-index: 200;
+    pointer-events: auto;
+}
+
+/* UNO button hover and active states */
+.game-room .btn.uno-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,0.5); }
+.game-room .btn.uno-btn:active { transform: translateY(0); box-shadow: 0 8px 18px rgba(0,0,0,0.35); }
+
+/* UNO logo inside button */
+.game-room .btn.uno-btn .uno-logo {
+    width: 90%;
+    height: 90%;
+    display: block;
+    background-image: url("/uno_logo.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    filter: drop-shadow(0 1px 0 rgba(0,0,0,0.25));
+}
+
+/* Color picker modal */
+.color-picker {
+  position: fixed;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #222;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  z-index: 200;
+}
+
+/* Color picker buttons */
+.color-btn {
+  margin: 5px;
+  padding: 10px 20px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* Individual color styles */
+.color-btn.red { background: red; color: #fff; }
+.color-btn.blue { background: blue; color: #fff; }
+.color-btn.green { background: green; color: #fff; }
+.color-btn.yellow { background: gold; color: #000; }
+
+/* Responsive adjustments (only desktop and minimum adjustments) */
+@media (max-width: 980px) {
+  .game-room .board-wrapper { height: min(560px, 68vh); }
+  .game-room .op-left { left: calc(50% - 360px); }
+  .game-room .op-right { right: calc(50% - 360px); }
+  .game-room .op-top-left { left: calc(50% - 180px); top: calc(50% - 160px); }
+  .game-room .op-top-right { right: calc(50% - 180px); top: calc(50% - 160px); }
+  .game-room .player-hand .card { width: 88px; height: 132px; margin-left: -26px; }
+  .game-room .discard-pile .card.face { width: 76px; height: 112px; }
+}
+
+/* Stacked facedown cards for opponents (local, namespaced under .game-room) */
+.game-room .card-back-stack {
+  position: relative;
+  width: 56px;
+  height: 86px;
+  display: block;
+}
+
+/* Individual card-backs within the stack */
+.game-room .card-back-stack .card-back {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 120ms ease, opacity 120ms ease;
+  will-change: transform, opacity;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.55);
+  border-radius: 8px;
+}
+
+/* Offset each stacked card slightly */
+.game-room .card-back::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  height: 90%;
+  transform: translate(-50%, -50%);
+  background-image: url("/uno_logo.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: grayscale(100%) brightness(0.9);
+  opacity: 0.9;
+}
+
+/* Stacking effect for multiple cards */
+.game-room .draw-pile .card-back.draw {
+  width: 115px;
+  height: 150px;
+  left: 0;
+  top: 0;
+  position: relative;
+  transform: none !important;
+}
+
+/* Base styling para el draw pile */
+.game-room .draw-pile .card-back.draw {
+  border: 2px solid transparent;
+  transition: border 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover effect para el draw pile */
+.game-room .draw-pile .card-back.draw:hover {
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+
+/* Ensure stacked elements don't affect layout flow */
+.game-room .op-back { display: flex; align-items: center; gap: 8px; }
+
+/* Winner message styling */
+.winner-message {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20%;
+  color: #fff;
+  background: rgba(0,0,0,0.7);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* Inactive hand: dimmed colors and no clicks */
+.inactive-hand .card {
+  filter: brightness(0.6);
+  pointer-events: none;
+}
+
+/*  Active hand: normal */
+.active-hand .card {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Active turn indicator */
+.active-turn {
+  color: #ffd24d;
+  font-weight: bold;
+  text-shadow: 0 0 12px rgba(255, 255, 0, 0.8);
+  animation: glowPulse 1.2s infinite;
+}
+
+/* Animation for glowing pulse effect */
+@keyframes glowPulse {
+  0%   { text-shadow: 0 0 6px rgba(255,255,0,0.6); }
+  50%  { text-shadow: 0 0 16px rgba(255,255,0,1); }
+  100% { text-shadow: 0 0 6px rgba(255,255,0,0.6); }
+}
+
+/* UNO animation */
+.uno-animation {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+/* Show and hide states for the UNO animation */
+.uno-animation.show {
+  opacity: 1;
+}
+
+/* Hide state for the UNO animation */
+.uno-animation.hide {
+  opacity: 0;
+}
+
+/* UNO text styling */
+.uno-text {
+  font-size: 6rem;
+  font-weight: bold;
+  color: #ff4b4b;
+  text-shadow: 0 0 20px rgba(255,255,255,0.9);
+  animation: unoPulse 0.8s ease-in-out infinite, unoPop 0.4s ease forwards;
+}
+
+/* Animation for the UNO pulse text */
+@keyframes unoPulse {
+  0%   { transform: scale(1); opacity: 1; }
+  50%  { transform: scale(1.2); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Animation for the UNO pop-in effect */
+@keyframes unoPop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Wild color picker modal */
+.color-picker {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  background: #222;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  text-align: center;
+  z-index: 1000;
+}
+
+/* Color picker text */
+.color-picker p {
+  margin-bottom: 12px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Color picker buttons */
+.color-btn {
+  width: 100px;
+  height: 80px;
+  margin: 8px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect for color buttons */
+.color-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.6);
+}
+
+/* Colors for the wild color picker buttons */
+.color-btn.red {
+  background: linear-gradient(120deg,#ff4b4b,#c71616);
+}
+.color-btn.blue {
+  background: linear-gradient(120deg,#3ea9ff,#0a5fb8);
+}
+.color-btn.green {
+  background: linear-gradient(120deg,#4cd964,#117a23);
+}
+.color-btn.yellow {
+  background: linear-gradient(120deg,#ffd24d,#e6a600);
+  color: #000;
+}

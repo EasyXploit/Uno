@@ -1,0 +1,25 @@
+{
+  "name": "bot-gameplay-emulator",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test-2p-1b": "cross-env ROOM_SIZE=2 BOTS_AMOUNT=1 nodemon index.js",
+    "test-4p-2b": "cross-env ROOM_SIZE=4 BOTS_AMOUNT=2 nodemon index.js",
+    "test-5p-1b": "cross-env ROOM_SIZE=5 BOTS_AMOUNT=1 nodemon index.js",
+    "test-5p-3b": "cross-env ROOM_SIZE=5 BOTS_AMOUNT=3 nodemon index.js",
+    "test-5p-2b": "cross-env ROOM_SIZE=5 BOTS_AMOUNT=2 nodemon index.js",
+    "test-3p-1b": "cross-env ROOM_SIZE=3 BOTS_AMOUNT=1 nodemon index.js",
+    "test-4p-2b-r": "cross-env ROOM_SIZE=4 BOTS_AMOUNT=2 ENABLE_RECONNECT_TEST=true nodemon index.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
